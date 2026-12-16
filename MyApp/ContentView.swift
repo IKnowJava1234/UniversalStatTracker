@@ -465,6 +465,7 @@ struct SessionDetailView: View {
                                     .bold()
                                     .foregroundColor(.blue)
                             }
+                            
                             .padding(10)
                             .frame(maxWidth: .infinity)
                             .background(Color.white)
