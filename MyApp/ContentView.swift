@@ -37,7 +37,7 @@ struct CustomButtonStyle: ButtonStyle {
     }
 }
 
-// MARK: - Home Page
+// - Home Page - 
 struct ContentView: View {
     @State private var sessions = [
         Session(title: "Session 1"),
@@ -85,7 +85,7 @@ struct ContentView: View {
     }
 }
 
-// MARK: - App Description Page
+// - App Description Page -----------
 struct DescriptionView: View {
     var body: some View {
         ZStack {
@@ -113,7 +113,7 @@ struct DescriptionView: View {
                     
                     Text("4. Measured: Log numbers (like sprint times or weights) to track your average and personal best.")
                     
-                    Text("5. Timer: Use a built-in stopwatch (with Start, Pause, and Reset) to time drills, holds, or quarters.")
+                    Text("5. Timer: Use a built in stopwatch (with Start, Pause, and Reset) to time drills, sessions, or quarters.")
                 }
                 .padding()
                 .background(Color.white)
@@ -126,7 +126,7 @@ struct DescriptionView: View {
     }
 }
 
-// MARK: - Main Page (5 Sessions + Dropdowns)
+// Main Page (5 Sessions + Dropdowns)
 struct SessionsView: View {
     @Binding var sessions: [Session]
     
@@ -244,7 +244,7 @@ struct SessionsView: View {
     }
 }
 
-// MARK: - Session Page (Sidebar + Stat Tracker + Calculations)
+// Session Page (Sidebar + Stat Tracker + Calculations)
 struct SessionDetailView: View {
     @Binding var session: Session
     @State private var newStatName = ""
