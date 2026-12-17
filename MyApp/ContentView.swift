@@ -2,7 +2,7 @@ import SwiftUI
 
 struct StatItem {
     var name = ""
-    var type = "Attempt vs Success" // "Attempt vs Success", "Counter", "Streak", "Measured", or "Timer"
+    var type = "Attempt vs Success" // "Attempt vs Success", "Counter", "Streak", "Measured", or "Stopwatch"
     var hits = 0
     var attempts = 0
     var currentStreak = 0
@@ -11,7 +11,7 @@ struct StatItem {
     var bestMeasured = 0
     var inputText = ""
     var elapsedSeconds = 0
-    var isTimerRunning = false
+    var isStopwatchRunning = false
 }
 
 struct Session {
@@ -113,7 +113,7 @@ struct DescriptionView: View {
                     
                     Text("4. Measured: Log numbers (like sprint times or weights) to track your average and personal best.")
                     
-                    Text("5. Timer: Use a built in stopwatch (with Start, Pause, and Reset) to time drills, sessions, or quarters.")
+                    Text("5. Stopwatch: Use a built in stopwatch (with Start, Pause, and Reset) to time drills, sessions, or quarters.")
                 }
                 .padding()
                 .background(Color.white)
@@ -290,10 +290,10 @@ struct SessionDetailView: View {
                         }
                         .buttonStyle(CustomButtonStyle(color: selectedType == "Measured" ? .indigo : .gray))
                         
-                        Button("Timer") {
-                            selectedType = "Timer"
+                        Button("Stopwatch") {
+                            selectedType = "Stopwatch"
                         }
-                        .buttonStyle(CustomButtonStyle(color: selectedType == "Timer" ? .indigo : .gray))
+                        .buttonStyle(CustomButtonStyle(color: selectedType == "Stopwatch" ? .indigo : .gray))
                         
                         Button("+ Add") {
                             if newStatName != "" {
@@ -326,7 +326,7 @@ struct SessionDetailView: View {
                                             Spacer()
                                             
                                             Button("X") {
-                                                session.stats[i].isTimerRunning = false
+                                                session.stats[i].isStopwatchRunning = false
                                                 deleteStat(indexToDelete: i)
                                             }
                                             .foregroundColor(.red)
@@ -436,29 +436,29 @@ struct SessionDetailView: View {
                                             }
                                         }
                                         
-                                        // 5. Timer Card
-                                        else if session.stats[i].type == "Timer" {
+                                        // 5. Stopwatch Card
+                                        else if session.stats[i].type == "Stopwatch" {
                                             Text(formatTime(totalSeconds: session.stats[i].elapsedSeconds))
                                                 .font(.title2)
                                                 .bold()
                                             
                                             HStack(spacing: 6) {
                                                 Button("Start") {
-                                                    if session.stats[i].isTimerRunning == false {
-                                                        session.stats[i].isTimerRunning = true
-                                                        runStatTimer(index: i)
+                                                    if session.stats[i].isStopwatchRunning == false {
+                                                        session.stats[i].isStopwatchRunning = true
+                                                        runStatStopwatch(index: i)
                                                     }
                                                 }
                                                 .buttonStyle(CustomButtonStyle(color: .teal))
                                                 
                                                 Button("Pause") {
-                                                    session.stats[i].isTimerRunning = false
+                                                    session.stats[i].isStopwatchRunning = false
                                                 }
                                                 .buttonStyle(CustomButtonStyle(color: .orange))
                                             }
                                             
                                             Button("Reset") {
-                                                session.stats[i].isTimerRunning = false
+                                                session.stats[i].isStopwatchRunning = false
                                                 session.stats[i].elapsedSeconds = 0
                                             }
                                             .buttonStyle(CustomButtonStyle(color: .red))
@@ -499,14 +499,14 @@ struct SessionDetailView: View {
         }
     }
     
-    func runStatTimer(index: Int) {
+    func runStatStopwatch(index: Int) {
         if index < session.stats.count {
-            if session.stats[index].isTimerRunning {
+            if session.stats[index].isStopwatchRunning {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                     if index < session.stats.count {
-                        if session.stats[index].isTimerRunning {
+                        if session.stats[index].isStopwatchRunning {
                             session.stats[index].elapsedSeconds += 1
-                            runStatTimer(index: index)
+                            runStatStopwatch(index: index)
                         }
                     }
                 }
