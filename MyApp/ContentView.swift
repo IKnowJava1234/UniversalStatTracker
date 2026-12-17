@@ -1,5 +1,8 @@
-import SwiftUI
+// Universal sport tracker alowes you to track any sport all in one app also alowing you to keep time.
 
+
+import SwiftUI
+// sets up all the stats into the variable and can refrence later.
 struct StatItem {
     var name = ""
     var type = "Attempt vs Success" // "Attempt vs Success", "Counter", "Streak", "Measured", or "Stopwatch"
@@ -21,7 +24,7 @@ struct Session {
     var renameText = ""
     var stats = [StatItem]()
 }
-
+// sets a custom button style also makes it so when pressed it becomes slightly dimed
 struct CustomButtonStyle: ButtonStyle {
     var color: Color
     
@@ -85,7 +88,7 @@ struct ContentView: View {
     }
 }
 
-// - App Description Page -----------
+// - App Description Page explains the 5 diffrent stat types. 
 struct DescriptionView: View {
     var body: some View {
         ZStack {
