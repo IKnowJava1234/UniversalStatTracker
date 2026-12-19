@@ -39,7 +39,7 @@ struct CustomButtonStyle: ButtonStyle { // reusable style for our buttons
 
 // - Home Page -
 struct ContentView: View { // first screen the user sees
-    @State private var sessions = [ // starter list of 5 sessions kept here so they don't reset
+    @State private var sessions = [ // starter list of 5 sessions kept here so they don't reset, this was a problem we were having, so we had to ask chatgpt how to fix it, and it told us to store the sessions in their own struct.
         Session(title: "Session 1"),
         Session(title: "Session 2"),
         Session(title: "Session 3"),
@@ -56,9 +56,9 @@ struct ContentView: View { // first screen the user sees
                     Spacer() // pushes stuff toward the center
                     
                     Text("All-Sport Stat Tracker") // app title
-                        .font(.largeTitle) // big font
-                        .bold() // makes it bold
-                        .foregroundColor(.white) // white text
+                        .font(.largeTitle)
+                        .bold()
+                        .foregroundColor(.white)
                         .multilineTextAlignment(.center) // centers the text if it wraps
                     
                     Text("Track any stat, for any sport, in one place.") // short subtitle
@@ -85,7 +85,7 @@ struct ContentView: View { // first screen the user sees
     }
 }
 
-// - App Description Page -----------
+// ---- App Description Page -----------
 struct DescriptionView: View { // screen explaining how the app works
     var body: some View { // draws the description page
         ZStack { // puts dark background behind everything
@@ -126,7 +126,7 @@ struct DescriptionView: View { // screen explaining how the app works
     }
 }
 
-// Main Page (5 Sessions + Dropdowns)
+// Main Page (5 Sessions + Dropdowns) -------------------
 struct SessionsView: View { // screen showing all the sessions
     @Binding var sessions: [Session] // connected to the sessions list from ContentView
     
